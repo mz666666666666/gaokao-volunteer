@@ -3,6 +3,7 @@ import { provinces } from "./data/universities";
 import { EnrollmentPlanTable } from "./components/EnrollmentPlanTable";
 import { SchoolSearchPanel } from "./components/SchoolSearchPanel";
 import { MatchMajorGroups } from "./components/MatchMajorGroups";
+import { LoginPage } from "./components/LoginPage";
 import { TeacherPortrait } from "./components/TeacherPortrait";
 import { useCollegeData, usePlanProvinces } from "./hooks/useCollegeData";
 import { useEnrollmentPlans } from "./hooks/useEnrollmentPlans";
@@ -19,6 +20,8 @@ import { getBatchLabel } from "./utils/batch";
 import { exportVolunteerPdf } from "./utils/exportPdf";
 import { GAOKAO_DATA_YEAR, MAX_VOLUNTEERS } from "./constants/gaokao";
 import "./App.css";
+
+const AUTH_STORAGE_KEY = "gaokao_volunteer_user";
 
 const defaultProfile: StudentProfile = {
   name: "",
@@ -42,6 +45,13 @@ function toggleItem(list: string[], value: string): string[] {
 }
 
 export default function App() {
+  const [currentUser, setCurrentUser] = useState<string | null>(() => {
+    try {
+      return window.localStorage.getItem(AUTH_STORAGE_KEY);
+    } catch {
+      return null;
+    }
+  });
   const [profile, setProfile] = useState<StudentProfile>(defaultProfile);
   const [volunteers, setVolunteers] = useState<VolunteerItem[]>([]);
   const [activeTab, setActiveTab] = useState<TabKey>("profile");
@@ -54,6 +64,24 @@ export default function App() {
   const [exportingPdf, setExportingPdf] = useState(false);
   const [majorOptions, setMajorOptions] = useState<string[]>([]);
   const [majorsLoading, setMajorsLoading] = useState(true);
+
+  const handleLoginSuccess = (username: string) => {
+    try {
+      window.localStorage.setItem(AUTH_STORAGE_KEY, username);
+    } catch {
+      // ignore storage failures
+    }
+    setCurrentUser(username);
+  };
+
+  const handleLogout = () => {
+    try {
+      window.localStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch {
+      // ignore storage failures
+    }
+    setCurrentUser(null);
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -229,6 +257,10 @@ export default function App() {
     }
   };
 
+  if (!currentUser) {
+    return <LoginPage onSuccess={handleLoginSuccess} />;
+  }
+
   return (
     <div className="app">
       <header className="hero">
@@ -243,6 +275,12 @@ export default function App() {
             {loading && " · 加载中..."}
             {error && ` · ${error}`}
           </p>
+          <div className="hero-user-bar">
+            <span>当前账号：{currentUser}</span>
+            <button type="button" className="logout-btn" onClick={handleLogout}>
+              退出登录
+            </button>
+          </div>
         </div>
         <div className="hero-showcase">
           <TeacherPortrait />
