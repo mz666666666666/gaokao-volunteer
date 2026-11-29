@@ -1,6 +1,9 @@
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { examAuthorityRegions } from "../data/examAuthorities";
-import { ChinaMap } from "./ChinaMap";
+
+const ChinaMap = lazy(() =>
+  import("./ChinaMap").then((module) => ({ default: module.ChinaMap })),
+);
 
 export function ExamAuthorityPanel() {
   const [active, setActive] = useState("山东");
@@ -38,11 +41,13 @@ export function ExamAuthorityPanel() {
 
       <div className="exam-layout">
         <div className="exam-map-card">
-          <ChinaMap
-            active={active}
-            onSelect={setActive}
-            onOpen={openProvince}
-          />
+          <Suspense fallback={<div className="exam-map-loading">地图加载中...</div>}>
+            <ChinaMap
+              active={active}
+              onSelect={setActive}
+              onOpen={openProvince}
+            />
+          </Suspense>
           <p className="exam-map-tip">点击地图上的省份，直接进入该省考试院官网</p>
         </div>
 

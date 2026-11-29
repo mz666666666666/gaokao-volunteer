@@ -1,8 +1,10 @@
 node_modules
 dist
+scripts/china-geo.json
 .env
 .env.local
 .env.*.local
+.env.aliyun
 .vercel
 *.log
 .DS_Store
