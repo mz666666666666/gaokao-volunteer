@@ -216,10 +216,43 @@
   line-height: 1.1;
 }
 
+.top-nav {
+  display: flex;
+  gap: 8px;
+  margin: 22px 0 18px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #eef2f7;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.top-nav button {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #64748b;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.top-nav button:hover {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.top-nav button.active {
+  background: linear-gradient(135deg, #fb923c, #f97316);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(249, 115, 22, 0.25);
+}
+
 .tabs {
   display: flex;
   gap: 8px;
-  margin: 26px 0 22px;
+  margin: 0 0 22px;
   padding: 10px;
   border-radius: 18px;
   background: #fff;
@@ -1117,57 +1150,43 @@ tr.major-normal td strong,
   background: linear-gradient(180deg, #fff, #fffaf5);
 }
 
-.exam-map-label {
-  margin: 0;
-  color: #94a3b8;
-  font-size: 13px;
-  font-weight: 600;
+.china-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-.exam-map-focus {
-  margin: 10px 0 8px;
-  width: 100%;
-  min-height: 120px;
-  display: grid;
-  place-items: center;
-  border-radius: 18px;
-  background:
-    radial-gradient(circle at 30% 30%, rgba(251, 191, 36, 0.35), transparent 45%),
-    linear-gradient(135deg, #fff7ed, #ffedd5);
-  border: 2px solid #fdba74;
-  color: #c2410c;
-  font-size: 42px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
+.map-province-dot {
+  fill: #fff7ed;
+  stroke: #fb923c;
+  stroke-width: 2;
+  transition: all 0.15s ease;
+}
+
+.map-province-text {
+  fill: #9a3412;
+  font-size: 11px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.map-province:hover .map-province-dot,
+.map-province.active .map-province-dot {
+  fill: #fde047;
+  stroke: #ea580c;
+  stroke-width: 3;
+}
+
+.map-province.active .map-province-text {
+  fill: #9a3412;
+  font-size: 12px;
 }
 
 .exam-map-tip {
-  margin: 0 0 14px;
+  margin: 12px 0 0;
   color: #64748b;
   font-size: 13px;
-}
-
-.exam-map-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.exam-map-chip {
-  padding: 8px 12px;
-  border: 1px solid #fed7aa;
-  border-radius: 999px;
-  background: #fff;
-  color: #9a3412;
-  font-weight: 600;
-  font-size: 13px;
-}
-
-.exam-map-chip:hover,
-.exam-map-chip.active {
-  background: linear-gradient(135deg, #fb923c, #f97316);
-  border-color: transparent;
-  color: #fff;
+  text-align: center;
 }
 
 .exam-links-card h3 {

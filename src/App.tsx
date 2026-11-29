@@ -35,7 +35,8 @@ const defaultProfile: StudentProfile = {
   preferredMajors: ["计算机科学与技术", "软件工程"],
 };
 
-type TabKey = "profile" | "match" | "search" | "plans" | "list" | "exam";
+type PageKey = "home" | "fill";
+type TabKey = "profile" | "match" | "search" | "plans" | "list";
 
 const batchOptions: BatchFilter[] = ["本科", "专科", "全部"];
 
@@ -55,6 +56,7 @@ export default function App() {
   });
   const [profile, setProfile] = useState<StudentProfile>(defaultProfile);
   const [volunteers, setVolunteers] = useState<VolunteerItem[]>([]);
+  const [activePage, setActivePage] = useState<PageKey>("home");
   const [activeTab, setActiveTab] = useState<TabKey>("profile");
   const [dataSource, setDataSource] = useState<DataSourceMode>("local");
   const [planSchoolKeyword, setPlanSchoolKeyword] = useState("");
@@ -335,6 +337,27 @@ export default function App() {
 
       {currentUser ? (
         <>
+      <nav className="top-nav">
+        <button
+          type="button"
+          className={activePage === "home" ? "active" : ""}
+          onClick={() => setActivePage("home")}
+        >
+          首页
+        </button>
+        <button
+          type="button"
+          className={activePage === "fill" ? "active" : ""}
+          onClick={() => setActivePage("fill")}
+        >
+          智能填报
+        </button>
+      </nav>
+
+      {activePage === "home" ? <ExamAuthorityPanel /> : null}
+
+      {activePage === "fill" ? (
+        <>
       <nav className="tabs">
         <button
           type="button"
@@ -370,13 +393,6 @@ export default function App() {
           onClick={() => setActiveTab("list")}
         >
           5. 我的志愿表
-        </button>
-        <button
-          type="button"
-          className={activeTab === "exam" ? "active" : ""}
-          onClick={() => setActiveTab("exam")}
-        >
-          6. 考试院链接
         </button>
       </nav>
 
@@ -831,8 +847,9 @@ export default function App() {
           </section>
         )}
 
-        {activeTab === "exam" && <ExamAuthorityPanel />}
       </main>
+        </>
+      ) : null}
         </>
       ) : null}
     </div>

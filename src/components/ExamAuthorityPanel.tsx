@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { examAuthorityRegions } from "../data/examAuthorities";
+import { ChinaMap } from "./ChinaMap";
 
 export function ExamAuthorityPanel() {
   const [active, setActive] = useState("山东");
@@ -11,12 +12,19 @@ export function ExamAuthorityPanel() {
 
   const activeItem = flat.find((item) => item.name === active) ?? flat[0];
 
+  const openProvince = (name: string) => {
+    const item = flat.find((entry) => entry.name === name);
+    if (item) {
+      window.open(item.url, "_blank", "noopener,noreferrer");
+    }
+  };
+
   return (
     <section className="panel exam-panel">
       <div className="exam-panel-head">
         <div>
           <h2>全国各省考试院快速链接</h2>
-          <p>点击省份名称，直接打开该省考试院官网，了解最新招生政策与志愿填报通知。</p>
+          <p>各省、直辖市、自治区考试院连接快速通道，了解官方最新政策发布！</p>
         </div>
         <a
           className="exam-open-btn"
@@ -30,22 +38,12 @@ export function ExamAuthorityPanel() {
 
       <div className="exam-layout">
         <div className="exam-map-card">
-          <p className="exam-map-label">当前选中</p>
-          <div className="exam-map-focus">{activeItem.name}</div>
-          <p className="exam-map-tip">在右侧列表点击省份即可切换，并跳转官网</p>
-          <div className="exam-map-grid">
-            {flat.map((item) => (
-              <button
-                key={item.name}
-                type="button"
-                className={item.name === active ? "exam-map-chip active" : "exam-map-chip"}
-                onClick={() => setActive(item.name)}
-                onDoubleClick={() => window.open(item.url, "_blank", "noopener,noreferrer")}
-              >
-                {item.name}
-              </button>
-            ))}
-          </div>
+          <ChinaMap
+            active={active}
+            onSelect={setActive}
+            onOpen={openProvince}
+          />
+          <p className="exam-map-tip">点击地图上的省份，直接进入该省考试院官网</p>
         </div>
 
         <div className="exam-links-card">
