@@ -258,9 +258,8 @@ export default function App() {
 
   return (
     <div className="app">
-      <header className="hero">
+      <header className={`hero ${currentUser ? "hero-logged" : "hero-guest"}`}>
         <div className="hero-content">
-          <p className="eyebrow">孟老师带你填完完美高考志愿</p>
           <h1>高考志愿填报助手</h1>
           <p className="subtitle">
             输入分数与偏好，系统会给出冲稳保推荐，并展示 {GAOKAO_DATA_YEAR} 年专业组代码与 {GAOKAO_DATA_YEAR - 1} 年录取参考。
@@ -271,6 +270,24 @@ export default function App() {
             {error && ` · ${error}`}
           </p>
         </div>
+        {currentUser ? (
+          <div className="hero-card">
+            <div className="stat-score">
+              <strong>{profile.score}</strong>
+              <span>当前分数</span>
+            </div>
+            <div className="stat-rank">
+              <strong>{profile.rank}</strong>
+              <span>当前位次</span>
+            </div>
+            <div className="stat-volunteers">
+              <strong>
+                {volunteers.length}/{MAX_VOLUNTEERS}
+              </strong>
+              <span>已填志愿</span>
+            </div>
+          </div>
+        ) : null}
         <div className="hero-showcase">
           {currentUser ? (
             <div className="hero-login hero-login-logged">
@@ -283,20 +300,6 @@ export default function App() {
           ) : (
             <HeroLogin onSuccess={handleLoginSuccess} />
           )}
-        </div>
-        <div className="hero-card">
-          <div>
-            <span>当前分数</span>
-            <strong>{profile.score}</strong>
-          </div>
-          <div>
-            <span>当前位次</span>
-            <strong>{profile.rank}</strong>
-          </div>
-          <div>
-            <span>已填志愿</span>
-            <strong>{volunteers.length}/{MAX_VOLUNTEERS}</strong>
-          </div>
         </div>
       </header>
 
