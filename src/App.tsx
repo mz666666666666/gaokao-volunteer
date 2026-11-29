@@ -3,6 +3,7 @@ import { provinces } from "./data/universities";
 import { EnrollmentPlanTable } from "./components/EnrollmentPlanTable";
 import { SchoolSearchPanel } from "./components/SchoolSearchPanel";
 import { MatchMajorGroups } from "./components/MatchMajorGroups";
+import { ExamBoardLinks } from "./components/ExamBoardLinks";
 import { HeroLogin } from "./components/HeroLogin";
 import { useCollegeData, usePlanProvinces } from "./hooks/useCollegeData";
 import { useEnrollmentPlans } from "./hooks/useEnrollmentPlans";
@@ -282,10 +283,13 @@ export default function App() {
     <div className="app">
       <header className={`hero ${currentUser ? "hero-logged" : "hero-guest"}`}>
         <div className="hero-content">
+          <p className="hero-badge">高考志愿辅助助手</p>
           <h1>高考志愿填报助手</h1>
-          <p className="subtitle">
-            输入分数与偏好，系统会给出冲稳保推荐，并展示 {GAOKAO_DATA_YEAR} 年专业组代码与 {GAOKAO_DATA_YEAR - 1} 年录取参考。
-          </p>
+          <ul className="hero-points">
+            <li>按分数与位次智能匹配冲稳保院校</li>
+            <li>支持院校查询、办学层次与招生计划</li>
+            <li>一键整理志愿表，连接各省考试院官网</li>
+          </ul>
           <p className="data-source-tag">
             数据年份：{GAOKAO_DATA_YEAR} · 数据源：{dataSource === "api" ? apiModeLabel : "本地示例数据"}
             {loading && " · 加载中..."}
@@ -825,6 +829,8 @@ export default function App() {
       </main>
         </>
       ) : null}
+
+      <ExamBoardLinks />
     </div>
   );
 }
