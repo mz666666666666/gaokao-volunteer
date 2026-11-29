@@ -283,7 +283,29 @@ export default function App() {
 
   return (
     <div className="app">
-      <header className={`hero ${currentUser ? "hero-logged" : "hero-guest"}`}>
+      <header className="site-brand">
+        <div className="brand-main">
+          <div className="brand-mark" aria-hidden="true">
+            <span className="brand-mark-head" />
+            <span className="brand-mark-body" />
+          </div>
+          <div className="brand-text">
+            <strong>报考gogogo</strong>
+            <a
+              className="brand-url"
+              href="http://gaokaogo.hearteazy.cn/gaokao-volunteer/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              gaokaogo.hearteazy.cn
+            </a>
+          </div>
+        </div>
+        <div className="brand-divider" aria-hidden="true" />
+        <p className="brand-slogan">高考志愿填报助手</p>
+      </header>
+
+      <section className={`hero ${currentUser ? "hero-logged" : "hero-guest"}`}>
         <div className="hero-content">
           <h1>高考志愿填报助手</h1>
           <p className="subtitle">
@@ -326,7 +348,7 @@ export default function App() {
             <HeroLogin onSuccess={handleLoginSuccess} />
           )}
         </div>
-      </header>
+      </section>
 
       {!currentUser ? (
         <section className="panel login-gate-panel">
