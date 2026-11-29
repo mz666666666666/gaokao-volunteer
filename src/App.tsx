@@ -3,7 +3,7 @@ import { provinces } from "./data/universities";
 import { EnrollmentPlanTable } from "./components/EnrollmentPlanTable";
 import { SchoolSearchPanel } from "./components/SchoolSearchPanel";
 import { MatchMajorGroups } from "./components/MatchMajorGroups";
-import { ExamAuthorityLinks } from "./components/ExamAuthorityLinks";
+import { ExamAuthorityPanel } from "./components/ExamAuthorityPanel";
 import { HeroLogin } from "./components/HeroLogin";
 import { useCollegeData, usePlanProvinces } from "./hooks/useCollegeData";
 import { useEnrollmentPlans } from "./hooks/useEnrollmentPlans";
@@ -35,7 +35,7 @@ const defaultProfile: StudentProfile = {
   preferredMajors: ["计算机科学与技术", "软件工程"],
 };
 
-type TabKey = "profile" | "match" | "search" | "plans" | "list";
+type TabKey = "profile" | "match" | "search" | "plans" | "list" | "exam";
 
 const batchOptions: BatchFilter[] = ["本科", "专科", "全部"];
 
@@ -370,6 +370,13 @@ export default function App() {
           onClick={() => setActiveTab("list")}
         >
           5. 我的志愿表
+        </button>
+        <button
+          type="button"
+          className={activeTab === "exam" ? "active" : ""}
+          onClick={() => setActiveTab("exam")}
+        >
+          6. 考试院链接
         </button>
       </nav>
 
@@ -821,10 +828,10 @@ export default function App() {
                 ))}
               </div>
             )}
-
-            <ExamAuthorityLinks />
           </section>
         )}
+
+        {activeTab === "exam" && <ExamAuthorityPanel />}
       </main>
         </>
       ) : null}
