@@ -25,8 +25,97 @@
 .hero-showcase {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: 8px;
+  min-width: 220px;
+}
+
+.hero-login {
+  width: min(260px, 100%);
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(10px);
+}
+
+.hero-login-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.hero-login-user {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.hero-login label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-login input {
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+}
+
+.hero-login input:focus {
+  outline: none;
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+.hero-login-error {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(254, 226, 226, 0.95);
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hero-login-submit {
+  margin-top: 2px;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  color: #3730a3;
+  font-weight: 700;
+}
+
+.hero-login-submit:hover:not(:disabled) {
+  background: #eef2ff;
+}
+
+.hero-login-submit:disabled {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.hero-login-logged {
+  align-content: start;
+}
+
+.login-gate-panel {
+  text-align: center;
+}
+
+.login-gate-panel p {
+  margin-bottom: 0;
 }
 
 .teacher-portrait-wrap {
@@ -104,29 +193,6 @@
   font-size: 12px;
   background: rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(8px);
-}
-
-.hero-user-bar {
-  margin-top: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.logout-btn {
-  padding: 7px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-  font-weight: 600;
-}
-
-.logout-btn:hover {
-  background: rgba(255, 255, 255, 0.24);
 }
 
 .hero-card {

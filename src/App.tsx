@@ -3,8 +3,7 @@ import { provinces } from "./data/universities";
 import { EnrollmentPlanTable } from "./components/EnrollmentPlanTable";
 import { SchoolSearchPanel } from "./components/SchoolSearchPanel";
 import { MatchMajorGroups } from "./components/MatchMajorGroups";
-import { LoginPage } from "./components/LoginPage";
-import { TeacherPortrait } from "./components/TeacherPortrait";
+import { HeroLogin } from "./components/HeroLogin";
 import { useCollegeData, usePlanProvinces } from "./hooks/useCollegeData";
 import { useEnrollmentPlans } from "./hooks/useEnrollmentPlans";
 import { useScoreRank } from "./hooks/useScoreRank";
@@ -257,10 +256,6 @@ export default function App() {
     }
   };
 
-  if (!currentUser) {
-    return <LoginPage onSuccess={handleLoginSuccess} />;
-  }
-
   return (
     <div className="app">
       <header className="hero">
@@ -275,16 +270,19 @@ export default function App() {
             {loading && " · 加载中..."}
             {error && ` · ${error}`}
           </p>
-          <div className="hero-user-bar">
-            <span>当前账号：{currentUser}</span>
-            <button type="button" className="logout-btn" onClick={handleLogout}>
-              退出登录
-            </button>
-          </div>
         </div>
         <div className="hero-showcase">
-          <TeacherPortrait />
-          <p className="teacher-slogan">孟老师带你填完完美高考志愿</p>
+          {currentUser ? (
+            <div className="hero-login hero-login-logged">
+              <p className="hero-login-title">已登录</p>
+              <p className="hero-login-user">{currentUser}</p>
+              <button type="button" className="hero-login-submit" onClick={handleLogout}>
+                退出登录
+              </button>
+            </div>
+          ) : (
+            <HeroLogin onSuccess={handleLoginSuccess} />
+          )}
         </div>
         <div className="hero-card">
           <div>
@@ -302,6 +300,15 @@ export default function App() {
         </div>
       </header>
 
+      {!currentUser ? (
+        <section className="panel login-gate-panel">
+          <h2>请先登录</h2>
+          <p>在上方登录框输入账号密码后，即可填写信息并生成志愿推荐。</p>
+        </section>
+      ) : null}
+
+      {currentUser ? (
+        <>
       <nav className="tabs">
         <button
           type="button"
@@ -770,6 +777,8 @@ export default function App() {
           </section>
         )}
       </main>
+        </>
+      ) : null}
     </div>
   );
 }
