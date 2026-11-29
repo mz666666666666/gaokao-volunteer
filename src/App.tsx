@@ -17,6 +17,7 @@ import type {
 import { MAX_RESULTS_PER_RISK, getRiskDescription, groupMatchesByRisk, matchUniversities } from "./utils/match";
 import { getBatchLabel } from "./utils/batch";
 import { exportVolunteerPdf } from "./utils/exportPdf";
+import { getPinyinInitial, majorInitialLetters } from "./utils/pinyinInitial";
 import { GAOKAO_DATA_YEAR, MAX_VOLUNTEERS } from "./constants/gaokao";
 import "./App.css";
 
@@ -60,6 +61,7 @@ export default function App() {
   const [planProvince, setPlanProvince] = useState("");
   const [manualRank, setManualRank] = useState(false);
   const [majorKeyword, setMajorKeyword] = useState("");
+  const [majorLetter, setMajorLetter] = useState("A");
   const [exportingPdf, setExportingPdf] = useState(false);
   const [majorOptions, setMajorOptions] = useState<string[]>([]);
   const [majorsLoading, setMajorsLoading] = useState(true);
@@ -144,27 +146,47 @@ export default function App() {
   );
   const grouped = useMemo(() => groupMatchesByRisk(matches), [matches]);
 
+  const majorsByLetter = useMemo(() => {
+    const map = new Map<string, string[]>();
+    for (const letter of majorInitialLetters) {
+      map.set(letter, []);
+    }
+    map.set("#", []);
+    for (const item of majorOptions) {
+      const letter = getPinyinInitial(item);
+      const bucket = map.get(letter) ?? map.get("#")!;
+      bucket.push(item);
+    }
+    for (const [key, list] of map) {
+      list.sort((a, b) => a.localeCompare(b, "zh-CN"));
+      map.set(key, list);
+    }
+    return map;
+  }, [majorOptions]);
+
+  const availableMajorLetters = useMemo(
+    () => majorInitialLetters.filter((letter) => (majorsByLetter.get(letter)?.length ?? 0) > 0),
+    [majorsByLetter],
+  );
+
+  useEffect(() => {
+    if (availableMajorLetters.length === 0) {
+      return;
+    }
+    if (!availableMajorLetters.includes(majorLetter)) {
+      setMajorLetter(availableMajorLetters[0]);
+    }
+  }, [availableMajorLetters, majorLetter]);
+
   const filteredMajorOptions = useMemo(() => {
     const keyword = majorKeyword.trim().toLowerCase();
-    if (!keyword) {
-      const popular = [
-        "计算机科学与技术",
-        "软件工程",
-        "人工智能",
-        "临床医学",
-        "会计学",
-        "法学",
-        "电子信息工程",
-        "土木工程",
-        "汉语言文学",
-        "英语",
-      ];
-      return [...new Set([...profile.preferredMajors, ...popular])];
+    if (keyword) {
+      return majorOptions
+        .filter((item) => item.toLowerCase().includes(keyword))
+        .sort((a, b) => a.localeCompare(b, "zh-CN"));
     }
-    return majorOptions
-      .filter((item) => item.toLowerCase().includes(keyword))
-      .slice(0, 60);
-  }, [majorKeyword, profile.preferredMajors]);
+    return majorsByLetter.get(majorLetter) ?? [];
+  }, [majorKeyword, majorLetter, majorOptions, majorsByLetter]);
 
   const addVolunteer = (
     universityId: string,
@@ -460,12 +482,14 @@ export default function App() {
 
             <h3>意向省份</h3>
             <div className="chip-group">
-              {provinces.map((item) => (
+              {provinces.map((item, index) => (
                 <button
                   key={item}
                   type="button"
                   className={
-                    profile.preferredProvinces.includes(item) ? "chip active" : "chip"
+                    profile.preferredProvinces.includes(item)
+                      ? "chip chip-province active"
+                      : `chip chip-province tone-${index % 6}`
                   }
                   onClick={() =>
                     setProfile({
@@ -490,24 +514,50 @@ export default function App() {
                 {majorsLoading
                   ? "专业库加载中..."
                   : `共 ${majorOptions.length} 个专业`}
-                {majorKeyword.trim() && !majorsLoading
-                  ? `，匹配 ${filteredMajorOptions.length} 个`
+                {!majorsLoading
+                  ? majorKeyword.trim()
+                    ? `，匹配 ${filteredMajorOptions.length} 个`
+                    : `，${majorLetter} 开头 ${filteredMajorOptions.length} 个`
                   : ""}
               </span>
             </div>
-            <div className="chip-group chip-group-scroll">
+            {!majorKeyword.trim() ? (
+              <div className="letter-bar">
+                {majorInitialLetters.map((letter) => {
+                  const count = majorsByLetter.get(letter)?.length ?? 0;
+                  return (
+                    <button
+                      key={letter}
+                      type="button"
+                      className={majorLetter === letter ? "letter-btn active" : "letter-btn"}
+                      disabled={count === 0 || majorsLoading}
+                      onClick={() => setMajorLetter(letter)}
+                    >
+                      {letter}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+            <div className="chip-group chip-group-scroll major-chip-scroll">
               {!majorKeyword.trim() && (
-                <p className="major-hint">默认展示常见专业，输入关键词可搜索全部 {majorOptions.length} 个专业</p>
+                <p className="major-hint">
+                  按拼音首字母浏览全部专业，当前从 <strong>{majorLetter}</strong> 开始；也可搜索关键词
+                </p>
               )}
-              {majorKeyword.trim() && filteredMajorOptions.length === 0 ? (
-                <div className="empty inline-empty">未找到匹配专业</div>
+              {filteredMajorOptions.length === 0 ? (
+                <div className="empty inline-empty">
+                  {majorKeyword.trim() ? "未找到匹配专业" : `暂无 ${majorLetter} 开头的专业`}
+                </div>
               ) : (
-                filteredMajorOptions.map((item) => (
+                filteredMajorOptions.map((item, index) => (
                   <button
                     key={item}
                     type="button"
                     className={
-                      profile.preferredMajors.includes(item) ? "chip active" : "chip"
+                      profile.preferredMajors.includes(item)
+                        ? "chip chip-major active"
+                        : `chip chip-major tone-${index % 6}`
                     }
                     onClick={() =>
                       setProfile({

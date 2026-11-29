@@ -328,6 +328,14 @@ select:focus {
   padding-right: 4px;
 }
 
+.major-chip-scroll {
+  max-height: 360px;
+  padding: 12px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 247, 237, 0.7));
+  border: 1px solid rgba(251, 146, 60, 0.14);
+}
+
 .major-filter {
   display: flex;
   flex-wrap: wrap;
@@ -344,6 +352,40 @@ select:focus {
 .major-count {
   font-size: 13px;
   color: #64748b;
+}
+
+.letter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.letter-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 10px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.letter-btn:hover:not(:disabled) {
+  background: #bae6fd;
+}
+
+.letter-btn.active {
+  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(14, 165, 233, 0.28);
+}
+
+.letter-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .inline-empty {
@@ -395,11 +437,49 @@ select:focus {
   color: #4338ca;
 }
 
+.chip.tone-0 {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.chip.tone-1 {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.chip.tone-2 {
+  background: #fce7f3;
+  color: #be185d;
+}
+
+.chip.tone-3 {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.chip.tone-4 {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.chip.tone-5 {
+  background: #fef9c3;
+  color: #a16207;
+}
+
 .chip.active,
 .segment.active {
-  background: linear-gradient(135deg, #2563eb, #6366f1);
+  background: linear-gradient(135deg, #0ea5e9, #6366f1 55%, #db2777);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.22);
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.28);
+}
+
+.chip.chip-province.active {
+  background: linear-gradient(135deg, #06b6d4, #2563eb);
+}
+
+.chip.chip-major.active {
+  background: linear-gradient(135deg, #f59e0b, #db2777);
 }
 
 .segment {
@@ -408,12 +488,32 @@ select:focus {
   font-weight: 600;
 }
 
+.segment-group .segment:nth-child(1) {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.segment-group .segment:nth-child(2) {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.segment-group .segment:nth-child(3) {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.segment-group .segment.active {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: #fff;
+}
+
 .primary {
-  background: linear-gradient(135deg, #2563eb, #6366f1);
+  background: linear-gradient(135deg, #0ea5e9, #6366f1 50%, #db2777);
   color: #fff;
   padding: 14px 24px;
   font-weight: 700;
-  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.24);
+  box-shadow: 0 10px 24px rgba(14, 165, 233, 0.28);
 }
 
 .match-list,
