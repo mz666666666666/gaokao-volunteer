@@ -5,6 +5,11 @@ import { SchoolSearchPanel } from "./components/SchoolSearchPanel";
 import { MatchMajorGroups } from "./components/MatchMajorGroups";
 import { ExamAuthorityPanel } from "./components/ExamAuthorityPanel";
 import { HeroLogin } from "./components/HeroLogin";
+import { HomeFeatureHub, type HubTarget } from "./components/HomeFeatureHub";
+import { RankLookupPanel } from "./components/RankLookupPanel";
+import { MajorBrowserPanel } from "./components/MajorBrowserPanel";
+import { SubjectGuidePanel } from "./components/SubjectGuidePanel";
+import { ClassroomPanel } from "./components/ClassroomPanel";
 import { useCollegeData, usePlanProvinces } from "./hooks/useCollegeData";
 import { useEnrollmentPlans } from "./hooks/useEnrollmentPlans";
 import { useScoreRank } from "./hooks/useScoreRank";
@@ -35,8 +40,17 @@ const defaultProfile: StudentProfile = {
   preferredMajors: ["计算机科学与技术", "软件工程"],
 };
 
-type PageKey = "home" | "fill";
+type PageKey = "home" | "fill" | "majors" | "rank" | "subject" | "classroom";
 type TabKey = "profile" | "match" | "search" | "plans" | "list";
+
+const navItems: { key: PageKey; label: string }[] = [
+  { key: "home", label: "首页" },
+  { key: "fill", label: "智能填报" },
+  { key: "majors", label: "专业库" },
+  { key: "rank", label: "位次查询" },
+  { key: "subject", label: "新高考选科" },
+  { key: "classroom", label: "报考课堂" },
+];
 
 const batchOptions: BatchFilter[] = ["本科", "专科", "全部"];
 
@@ -85,6 +99,15 @@ export default function App() {
       // ignore storage failures
     }
     setCurrentUser(null);
+  };
+
+  const handleHubNavigate = (target: HubTarget) => {
+    if (target.page === "fill") {
+      setActivePage("fill");
+      if (target.tab) setActiveTab(target.tab);
+      return;
+    }
+    setActivePage(target.page);
   };
 
   useEffect(() => {
@@ -307,10 +330,17 @@ export default function App() {
 
       <section className={`hero ${currentUser ? "hero-logged" : "hero-guest"}`}>
         <div className="hero-content">
-          <h1>高考志愿填报助手</h1>
+          <p className="hero-kicker">报考gogogo · 数据驱动志愿决策</p>
+          <h1>有数据，有方法，志愿更从容</h1>
           <p className="subtitle">
-            输入分数与偏好，系统会给出冲稳保推荐，并展示 {GAOKAO_DATA_YEAR} 年专业组代码与 {GAOKAO_DATA_YEAR - 1} 年录取参考。
+            输入分数与偏好，系统给出冲稳保推荐，并展示 {GAOKAO_DATA_YEAR} 年专业组代码与 {GAOKAO_DATA_YEAR - 1} 年录取参考。
           </p>
+          <div className="hero-highlights">
+            <span>冲稳保梯度</span>
+            <span>院校 / 专业库</span>
+            <span>位次速查</span>
+            <span>各省考试院</span>
+          </div>
           <p className="data-source-tag">
             数据年份：{GAOKAO_DATA_YEAR} · 数据源：{dataSource === "api" ? apiModeLabel : "本地示例数据"}
             {loading && " · 加载中..."}
@@ -360,23 +390,72 @@ export default function App() {
       {currentUser ? (
         <>
       <nav className="top-nav">
-        <button
-          type="button"
-          className={activePage === "home" ? "active" : ""}
-          onClick={() => setActivePage("home")}
-        >
-          首页
-        </button>
-        <button
-          type="button"
-          className={activePage === "fill" ? "active" : ""}
-          onClick={() => setActivePage("fill")}
-        >
-          智能填报
-        </button>
+        {navItems.map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            className={activePage === item.key ? "active" : ""}
+            onClick={() => setActivePage(item.key)}
+          >
+            {item.label}
+          </button>
+        ))}
       </nav>
 
-      {activePage === "home" ? <ExamAuthorityPanel /> : null}
+      {activePage === "home" ? (
+        <>
+          <HomeFeatureHub onNavigate={handleHubNavigate} />
+          <ExamAuthorityPanel />
+        </>
+      ) : null}
+
+      {activePage === "majors" ? (
+        <MajorBrowserPanel
+          selectedMajors={profile.preferredMajors}
+          onToggleMajor={(major) =>
+            setProfile((prev) => ({
+              ...prev,
+              preferredMajors: toggleItem(prev.preferredMajors, major),
+            }))
+          }
+          onGoFill={() => {
+            setActivePage("fill");
+            setActiveTab("profile");
+          }}
+        />
+      ) : null}
+
+      {activePage === "rank" ? (
+        <RankLookupPanel
+          dataSource={dataSource}
+          defaultProvince={profile.province}
+          defaultSubject={profile.subjectType}
+          defaultScore={profile.score}
+          onApplyToProfile={(payload) => {
+            setManualRank(true);
+            setProfile((prev) => ({
+              ...prev,
+              province: payload.province,
+              subjectType: payload.subjectType,
+              score: payload.score,
+              rank: payload.rank,
+            }));
+            setActivePage("fill");
+            setActiveTab("profile");
+          }}
+        />
+      ) : null}
+
+      {activePage === "subject" ? <SubjectGuidePanel /> : null}
+
+      {activePage === "classroom" ? (
+        <ClassroomPanel
+          onStartFill={() => {
+            setActivePage("fill");
+            setActiveTab("profile");
+          }}
+        />
+      ) : null}
 
       {activePage === "fill" ? (
         <>
