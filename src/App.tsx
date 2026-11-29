@@ -14,7 +14,7 @@ import type {
   StudentProfile,
   VolunteerItem,
 } from "./types";
-import { MAX_RESULTS_PER_RISK, getRiskDescription, groupMatchesByRisk, matchUniversities } from "./utils/match";
+import { getRiskDescription, groupMatchesByRisk, matchUniversities } from "./utils/match";
 import { getBatchLabel } from "./utils/batch";
 import { exportVolunteerPdf } from "./utils/exportPdf";
 import { getPinyinInitial, majorInitialLetters } from "./utils/pinyinInitial";
@@ -378,16 +378,6 @@ export default function App() {
             <h2>考生基本信息</h2>
             <div className="form-grid">
               <label>
-                姓名
-                <input
-                  value={profile.name}
-                  onChange={(event) =>
-                    setProfile({ ...profile, name: event.target.value })
-                  }
-                  placeholder="请输入姓名"
-                />
-              </label>
-              <label>
                 所在省份
                 <select
                   value={profile.province}
@@ -610,8 +600,8 @@ export default function App() {
             <div className="panel-head">
               <h2>智能推荐</h2>
               <p>
-                当前层次：{getBatchLabel(profile.batchFilter)} · 每档最多展示 {MAX_RESULTS_PER_RISK} 所 ·
-                含 {GAOKAO_DATA_YEAR} 专业组代码与 {GAOKAO_DATA_YEAR - 1} 年录取参考
+                当前层次：{getBatchLabel(profile.batchFilter)} · 展示全部有机会院校 ·
+                含冲稳保录取概率（示意）与 {GAOKAO_DATA_YEAR} 专业组代码
               </p>
             </div>
 
@@ -639,9 +629,7 @@ export default function App() {
               {(["冲", "稳", "保"] as const).map((risk) => (
                 <div key={risk} className={`summary-card ${risk}`}>
                   <strong>{risk}</strong>
-                  <span>
-                    {grouped[risk].length}/{MAX_RESULTS_PER_RISK} 所
-                  </span>
+                  <span>{grouped[risk].length} 所</span>
                   <em>{getRiskDescription(risk)}</em>
                 </div>
               ))}
@@ -657,7 +645,7 @@ export default function App() {
                         ? "稳妥院校"
                         : "保底院校"}
                   </h3>
-                  <span className="risk-limit">最多 {MAX_RESULTS_PER_RISK} 所</span>
+                  <span className="risk-limit">共 {grouped[risk].length} 所</span>
                 </div>
                 {grouped[risk].length === 0 ? (
                   <div className="empty small">暂无符合条件的院校</div>
@@ -673,7 +661,12 @@ export default function App() {
                               {item.university.level} · {item.university.batchLevel ?? "本科"}
                             </p>
                           </div>
-                          <span className={`risk ${item.risk}`}>{item.risk}</span>
+                          <div className="match-risk-side">
+                            <span className={`risk ${item.risk}`}>{item.risk}</span>
+                            <span className={`admit-prob admit-${item.risk}`}>
+                              预估录取概率 {item.admitProbability}%
+                            </span>
+                          </div>
                         </div>
                         <div className="match-meta">
                           <span>{GAOKAO_DATA_YEAR} 最低分：{item.university.minScore}</span>

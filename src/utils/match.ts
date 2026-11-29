@@ -1,9 +1,6 @@
 import type { GroupedMatches, MatchResult, StudentProfile, University } from "../types";
 import { filterUniversitiesByBatch } from "./batch";
 
-/** 每档最多展示院校数量 */
-export const MAX_RESULTS_PER_RISK = 10;
-
 /** 分数差 = 考生分数 - 院校最低分；正数表示高于院校线 */
 const RISK_RULES = {
   冲: { minGap: -30, maxGap: -3 },
@@ -32,7 +29,6 @@ function isRankTrustworthy(score: number, rank: number): boolean {
   if (!isValidRank(rank)) {
     return false;
   }
-  // 600 分以下位次通常不会进入全省前 8000
   if (score <= 600 && rank < 8000) {
     return false;
   }
@@ -106,6 +102,29 @@ function calcMatchScore(
   return matchScore;
 }
 
+/** 根据分数差估算录取概率（示意值，非官方预测） */
+export function estimateAdmitProbability(
+  scoreGap: number,
+  risk: "冲" | "稳" | "保",
+): number {
+  const clamp = (value: number, min: number, max: number) =>
+    Math.min(max, Math.max(min, value));
+
+  if (risk === "冲") {
+    const span = RISK_RULES.冲.maxGap - RISK_RULES.冲.minGap;
+    const t = clamp((scoreGap - RISK_RULES.冲.minGap) / span, 0, 1);
+    return Math.round(18 + t * 27);
+  }
+  if (risk === "稳") {
+    const span = RISK_RULES.稳.maxGap - RISK_RULES.稳.minGap;
+    const t = clamp((scoreGap - RISK_RULES.稳.minGap) / span, 0, 1);
+    return Math.round(48 + t * 30);
+  }
+  const span = RISK_RULES.保.maxGap - RISK_RULES.保.minGap;
+  const t = clamp((scoreGap - RISK_RULES.保.minGap) / span, 0, 1);
+  return Math.round(78 + t * 17);
+}
+
 export function matchUniversities(
   profile: StudentProfile,
   list: University[],
@@ -129,6 +148,7 @@ export function matchUniversities(
       rankGap,
       risk,
       matchScore: calcMatchScore(profile, university, scoreGap, risk),
+      admitProbability: estimateAdmitProbability(scoreGap, risk),
     });
   }
 
@@ -139,9 +159,7 @@ export function groupMatchesByRisk(matches: MatchResult[]): GroupedMatches {
   const grouped: GroupedMatches = { 冲: [], 稳: [], 保: [] };
 
   for (const risk of ["冲", "稳", "保"] as const) {
-    grouped[risk] = matches
-      .filter((item) => item.risk === risk)
-      .slice(0, MAX_RESULTS_PER_RISK);
+    grouped[risk] = matches.filter((item) => item.risk === risk);
   }
 
   return grouped;

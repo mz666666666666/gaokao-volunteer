@@ -97,8 +97,17 @@ export function SchoolSearchPanel({
               <div className="search-card-head">
                 <div>
                   <h3>{university.name}</h3>
-                  <p>
-                    {university.province} · {university.city} · {university.level}
+                  <div className="school-tags">
+                    <span className={`level-tag level-${university.level}`}>
+                      {university.level}
+                    </span>
+                    <span className={`batch-tag ${batchLevel}`}>{batchLevel}</span>
+                  </div>
+                  <p className="school-location">
+                    所在地点：{university.province}
+                    {university.city && university.city !== university.province
+                      ? ` · ${university.city}`
+                      : ""}
                   </p>
                   {website && (
                     <a
@@ -111,9 +120,13 @@ export function SchoolSearchPanel({
                     </a>
                   )}
                 </div>
-                <span className={`batch-tag ${batchLevel}`}>{batchLevel}</span>
               </div>
               <div className="match-meta">
+                <span>办学层次 {university.level}</span>
+                <span>
+                  地点 {university.province}
+                  {university.city ? `/${university.city}` : ""}
+                </span>
                 <span>{GAOKAO_DATA_YEAR} 最低分 {university.minScore || "暂无"}</span>
                 <span>最低位次 {university.minRank < 999999 ? university.minRank : "暂无"}</span>
                 {university.minScore > 0 && (

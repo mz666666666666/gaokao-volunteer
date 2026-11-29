@@ -626,6 +626,84 @@ select:focus {
   color: #15803d;
 }
 
+.school-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0 6px;
+}
+
+.school-location {
+  margin: 0;
+  color: #475569;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.level-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.level-tag.level-985 {
+  background: linear-gradient(135deg, #fee2e2, #fecaca);
+  color: #b91c1c;
+}
+
+.level-tag.level-211 {
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  color: #1d4ed8;
+}
+
+.level-tag.level-双一流 {
+  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+  color: #6d28d9;
+}
+
+.level-tag.level-普通本科 {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.level-tag.level-专科 {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.match-risk-side {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+}
+
+.admit-prob {
+  display: inline-flex;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admit-prob.admit-冲 {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.admit-prob.admit-稳 {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.admit-prob.admit-保 {
+  background: #dcfce7;
+  color: #15803d;
+}
+
 .order {
   width: 44px;
   height: 44px;

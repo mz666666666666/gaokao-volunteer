@@ -81,6 +81,8 @@ export interface MatchResult {
   rankGap: number;
   risk: "冲" | "稳" | "保";
   matchScore: number;
+  /** 估算录取概率（百分比，示意） */
+  admitProbability: number;
 }
 
 export interface GroupedMatches {
